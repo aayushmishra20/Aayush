@@ -1,53 +1,160 @@
-# Aayush Mishra — Holo-Drum Portfolio
+# 👨‍💻 Aayush Mishra | Personal Portfolio
 
-Framework-free HTML5, CSS3 and ES6+ JavaScript portfolio. The Projects gallery uses Three.js and custom GLSL ShaderMaterial; GSAP ScrollTrigger maps native document scroll to the cylindrical archive rotation.
+<p align="center">
+  <b>Software Developer | AI & ML Enthusiast | IoT Developer | Researcher</b>
+</p>
 
-## Run locally
+<p align="center">
+  A showcase of my journey, technical expertise, projects, research, and innovations.
+</p>
 
-```bash
-python3 -m http.server 3000
-```
+<p align="center">
+  <a href="YOUR_PORTFOLIO_URL">🌐 Live Portfolio</a> •
+<a href="https://www.linkedin.com/in/aayush-mishra-b93135301/">LinkedIn</a> •
+<a href="https://github.com/aayushmishra20">GitHub</a>
+  <a href="YOUR_EMAIL">aayushmishra82017@gmail.com</a>
+</p>
 
-Open http://localhost:3000/index.html. GSAP, ScrollTrigger, Flip, Three.js and Google Fonts are loaded from CDNs, so an internet connection is required for the full visual experience.
+---
 
-## Holo-Drum architecture
+## 🚀 About Me
 
-- Perspective camera: 75° vertical field of view, located at the cylinder centre.
-- Atmospheric fog: `THREE.FogExp2(0x05070b, 0.036)`, matched to the deep matte background.
-- Each project is a shader-driven plane with a CanvasTexture assembled from the corresponding original project title, category, summary, tags and supplied screenshot.
-- The semantic project cards remain in the DOM for keyboard and assistive-technology access and as a no-WebGL fallback.
-- Cylinder radius: 8.7 world units; card planes: 8.1 × 5.05 world units.
-- For N projects, project i uses `theta_i = 2πi/N`.
-- Radial placement: `x_i = R sin(theta_i)`, `y_i = 0`, `z_i = -R cos(theta_i)`.
-- The card is oriented inward with `rotation.y = -theta_i`.
-- ScrollTrigger progress rotates the archive by `rotation.y = 2π × progress`. Native page scrolling is preserved; no global scroll hijacking is used.
-- The vertex shader adds a subtle real-time bend; the fragment shader applies focus falloff and exponential depth fog.
-- Hover extracts the plane along its local inward normal; click creates a short-lived particle burst before opening the existing case-study modal.
-- Previous/next controls scroll to the corresponding archive position.
+Hi! I'm **Aayush Mishra**, a Computer Science Engineering student and technology enthusiast passionate about building practical, scalable, and innovative solutions.
 
-## Project detail content
+My interests span across multiple domains of technology, including Full-Stack Development, Artificial Intelligence, Machine Learning, Internet of Things (IoT), and hardware-software integration.
 
-Project modals include system overview, use cases, readiness notes, architecture, technology stack, implementation languages and production-hardening recommendations. Where a language is not documented in the current project material, the UI says so rather than guessing.
+I enjoy taking ideas from concept to implementation — whether it's developing intelligent web applications, building sensor-based systems, experimenting with AI models, or solving real-world problems through technology.
 
-## Toolkit
+This portfolio represents my technical journey, the products I've built, the research I've conducted, and the innovations I'm working towards.
 
-The Toolkit includes a separate AI Tools Proficiency group covering LLM platforms and APIs, AI-assisted development, and automation/orchestration.
+## 💡 What You'll Find Here
 
-## Performance and accessibility
+- **Software Development:** Full-stack web applications, backend systems, REST APIs, and scalable solutions.
+- **Artificial Intelligence & Machine Learning:** AI-powered platforms, intelligent automation, predictive analytics, and data-driven applications.
+- **IoT & Embedded Systems:** Sensor integration, microcontrollers, wireless communication, and hardware-software solutions.
+- **Research & Innovation:** Research publications, patents, experimentation, and technology-driven problem solving.
+- **Product Development:** Real-world applications, startup initiatives, and solutions developed with practical use cases in mind.
 
-- Renderer pixel ratio is capped at 1.5 and card textures are reused.
-- The render loop pauses when the document is hidden.
-- Reduced-motion preferences bypass the most kinetic interactions.
-- The original project content remains keyboard-accessible and can serve as a fallback if WebGL is unavailable.
+## 🛠️ Technology Stack
 
+**Languages**
+- JavaScript
+- TypeScript
+- Python
+- Java
+- C / C++
 
-## Holo-Drum gallery refinement
+**Frontend Development**
+- React.js
+- HTML5
+- CSS3
+- Tailwind CSS
+- Bootstrap
 
-- Project planes are re-laid out from the currently filtered set. The cylinder radius and angular spacing are recalculated after every category filter, so hidden projects do not leave empty slots.
-- The 21-project ring uses a 5.0 × 4.0 world-unit card plane with a minimum 0.65-unit arc gap. The cylinder radius scales with the visible project count.
-- The 3D view keeps the 75° camera FOV and uses lower-density exponential shader fog for legible project previews.
-- Each texture uses a 768 × 620 canvas with a larger screenshot viewport and `contain` scaling, preserving the full supplied project screenshot.
-- Project screenshots are loaded progressively: the focused project and two neighbours on either side are promoted to eager loading. The other screenshots remain lazy until the gallery approaches them.
-- When a screenshot finishes loading, its CanvasTexture is explicitly marked `needsUpdate`, so the real screenshot replaces the temporary loading preview on the 3D plane.
-- Canvas textures use a maximum anisotropy of 4 and plane geometry uses a reduced subdivision count to limit GPU cost.
-- Previous/next controls operate on the currently filtered project sequence.
+**Backend Development**
+- Node.js
+- Express.js
+- Flask
+- REST APIs
+
+**Databases**
+- MongoDB
+- PostgreSQL
+- Firebase
+
+**AI / ML & Data Science**
+- TensorFlow
+- PyTorch
+- Scikit-learn
+- Pandas
+- NumPy
+- OpenAI API
+
+**IoT & Hardware**
+- ESP32
+- Arduino
+- Raspberry Pi
+- LoRa
+- Embedded Systems
+- Sensor Integration
+
+**Cloud & Development Tools**
+- AWS
+- Git & GitHub
+- Docker
+- Linux
+- Vercel
+
+## 📂 Featured Projects
+
+Some of the projects showcased in my portfolio include:
+
+| Project | Domain |
+|---|---|
+| AgriNUE – IntelliFarm | AI, ML & Precision Agriculture |
+| DataVIO | AI & Data Engineering |
+| Competency-Based Resume Analyzer | AI & Full-Stack Development |
+| Visitor Management System | Enterprise Software |
+| Invoice Management System | Automation & Document Intelligence |
+| Electric Vehicle Security Mechanism | IoT & Embedded Systems |
+| Electric Vehicle Energy Optimization | AI & Energy Optimization |
+| TeamSync – Hackathon Team Finder | Full-Stack Development |
+| Research Agents & Question-Bank Automation | AI & Automation |
+| Speech-to-Text Application | AI & Speech Processing |
+| Bluetooth RC Car | IoT & Embedded Systems |
+
+For detailed project information, technologies, implementation details, and screenshots, visit the [Live Portfolio](YOUR_PORTFOLIO_URL).
+
+## 🔬 Research & Innovation
+
+I am particularly interested in applied research that connects emerging technologies with real-world challenges.
+
+My research interests include:
+
+- Precision Agriculture and Nutrient Use Efficiency.
+- Machine Learning and Predictive Modelling.
+- AI-powered Automation.
+- IoT-based Monitoring Systems.
+- Intelligent Data Processing.
+
+I have also worked on research publications and patent-related innovation initiatives.
+
+## 🏢 Product & Industry Experience
+
+I believe technology should solve actual problems, not just demonstrate technical capabilities.
+
+My development experience includes working on enterprise-oriented solutions such as:
+
+- **Visitor Management System:** A digital visitor registration and management solution.
+- **Invoice Management System:** An invoice processing and document extraction solution.
+
+These solutions have been developed for real-world organizational use cases.
+
+## 🎯 Current Focus
+
+- Building scalable full-stack applications.
+- Exploring practical applications of Generative AI and LLMs.
+- Developing intelligent IoT-based systems.
+- Improving software architecture and backend engineering.
+- Exploring innovative product ideas and research opportunities.
+
+## 🤝 Let's Connect
+
+I'm always interested in connecting with developers, researchers, founders, and technology enthusiasts.
+
+If you have an interesting idea, collaboration opportunity, or a challenging problem to solve, feel free to reach out.
+
+- **Portfolio:** [Visit Website](YOUR_PORTFOLIO_URL)
+- **LinkedIn:** [Connect with Me]([YOUR_LINKEDIN_URL](https://www.linkedin.com/in/aayush-mishra-b93135301/))
+- **GitHub:** [Explore My Repositories]([YOUR_GITHUB_URL](https://github.com/aayushmishra20))
+- **Email:** aayushmishra82017@gmail.com
+
+---
+
+<p align="center">
+  <b>Turning Ideas into Technology. Building Solutions That Matter.</b>
+</p>
+
+<p align="center">
+  © 2026 Aayush Mishra. All Rights Reserved.
+</p>
