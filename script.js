@@ -358,11 +358,11 @@
           vec2 grid=abs(fract(uv*vec2(42.0,24.0))-0.5);
           float lines=1.0-smoothstep(.475,.5,min(grid.x,grid.y));
           float noise=hash(floor(uv*resolution*.18)+floor(time*18.0));
-          float fog=lines*(.035+noise*.025)*(1.0-lens*.96);
-          float telemetry=step(.992,hash(floor(vec2(uv.x*160.0,uv.y*90.0+time*4.0))))*.12;
-          float scan=step(.992,fract(uv.y*90.0-time*.35))*.06;
-          float alpha=clamp(fog+telemetry+scan+lens*.012+scrollV*.0004,0.0,.16);
-          vec3 col=mix(vec3(.20,.72,.70),vec3(.55,.48,.95),uv.x);
+          float fog=lines*(.02+noise*.012)*(1.0-lens*.96);
+          float telemetry=step(.997,hash(floor(vec2(uv.x*160.0,uv.y*90.0+time*2.0))))*.025;
+          float scan=step(.997,fract(uv.y*90.0-time*.2))*.012;
+          float alpha=clamp(fog+telemetry+scan+lens*.004+scrollV*.00008,0.0,.035);
+          vec3 col=mix(vec3(.17,.47,.48),vec3(.34,.31,.54),uv.x);
           gl_FragColor=vec4(col,alpha);
         }`;
       const compile=(type,source)=>{const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){gl.deleteShader(sh);return null;}return sh;};
