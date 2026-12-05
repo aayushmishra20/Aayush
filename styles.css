@@ -1833,20 +1833,28 @@ body.modal-open { overflow: hidden; }
 
 
 /* AM / spatial interaction layer */
+/* Subtle spatial overlays stay below the page content and never tint the UI. */
 #digital-fog {
-  position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1;
-  pointer-events: none; opacity: .52; mix-blend-mode: screen;
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: -1; pointer-events: none; opacity: .12;
+  mix-blend-mode: screen;
 }
 .telemetry-underlay {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-  color: rgba(117,216,208,.18); font: 10px "DM Mono",monospace; letter-spacing: .22em;
-  line-height: 3.2; padding: 12vh 5vw; word-spacing: 2em; opacity: .32;
+  position: fixed; inset: 0; z-index: -1;
+  pointer-events: none; overflow: hidden;
+  color: rgba(117,216,208,.08); font: 10px "DM Mono",monospace;
+  letter-spacing: .22em; line-height: 3.2; padding: 12vh 5vw;
+  word-spacing: 2em; opacity: .14;
   transform: translateY(var(--telemetry-shift,0px));
 }
 body::before {
-  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.13;
-  background-image:linear-gradient(rgba(117,216,208,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(117,216,208,.12) 1px,transparent 1px);
-  background-size:48px 48px; mask-image:radial-gradient(ellipse at var(--lens-x,50%) var(--lens-y,50%),transparent 0 13%,#000 62%);
+  content:""; position:fixed; inset:0; z-index:-1;
+  pointer-events:none; opacity:.045;
+  background-image:
+    linear-gradient(rgba(117,216,208,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(117,216,208,.07) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse at var(--lens-x,50%) var(--lens-y,50%),transparent 0 13%,#000 62%);
 }
 .site-header, main, .footer { position:relative; z-index:2; }
 .hero-visual .orbit, .hero-visual .float-tag { will-change:transform; }
