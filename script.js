@@ -308,30 +308,27 @@
     clearTimeout(velocityTimer); velocityTimer=setTimeout(()=>{document.body.classList.remove('velocity-warp');velocity=0;},110);
   },{passive:true});
 
-  // Character decryption: one-shot, low-cost reveal as text enters the lower viewport band.
-  const decryptTargets=$$('p, .hero-meta span, .footer > span, .section-kicker');
-  const glyphs='01アイウエオ<>/{}[]#$%';
-  const decryptObserver=new IntersectionObserver(entries=>{
+  // Clean text reveal: keep every character readable and animate only opacity/position.
+  // This replaces the former random-glyph decryption effect on body copy and labels.
+  const textRevealTargets=$('p, .hero-meta span, .footer > span, .section-kicker');
+  const textRevealObserver=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
       if(!entry.isIntersecting)return;
-      const el=entry.target; decryptObserver.unobserve(el);
-      if(reduceMotion){el.classList.add('decrypted');return;}
-      const original=el.textContent; if(!original.trim())return;
-      const chars=[...original]; let frame=0; const total=Math.min(24,Math.max(10,chars.length*.32));
-      const reveal=()=>{
-        const progress=frame/total;
-        el.textContent=chars.map((ch,i)=>{
-          if(ch===' '||ch==='\n')return ch;
-          if(i/chars.length<progress)return ch;
-          return glyphs[Math.floor(Math.random()*glyphs.length)];
-        }).join('');
-        frame++;
-        if(frame<=total)requestAnimationFrame(reveal);else{el.textContent=original;el.classList.add('decrypted');}
-      };
-      requestAnimationFrame(reveal);
+      const el=entry.target;
+      textRevealObserver.unobserve(el);
+      if(reduceMotion)return;
+      if(typeof el.animate==='function'){
+        el.animate(
+          [
+            {opacity:0, transform:'translate3d(0, 12px, 0)'},
+            {opacity:1, transform:'translate3d(0, 0, 0)'}
+          ],
+          {duration:560, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'}
+        );
+      }
     });
-  },{rootMargin:'0px 0px -18% 0px',threshold:.08});
-  decryptTargets.forEach(el=>decryptObserver.observe(el));
+  },{rootMargin:'0px 0px -12% 0px',threshold:.08});
+  textRevealTargets.forEach(el=>textRevealObserver.observe(el));
 
   // Horizontal case-study track: glitch the digital rail as a card crosses its center.
   const track=document.querySelector('.project-grid');
