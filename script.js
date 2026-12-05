@@ -310,7 +310,7 @@
 
   // Clean text reveal: keep every character readable and animate only opacity/position.
   // This replaces the former random-glyph decryption effect on body copy and labels.
-  const textRevealTargets=$('p, .hero-meta span, .footer > span, .section-kicker');
+  const textRevealTargets=document.querySelectorAll('p, .hero-meta span, .footer > span, .section-kicker');
   const textRevealObserver=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
       if(!entry.isIntersecting)return;
